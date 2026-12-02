@@ -5,7 +5,6 @@ from app.models.usuario_models import UsuarioModel
 class UsuarioRepository:
     def __init__(self,database: Session):
         self.database = database
-        pass
         
     def criar_usuario(self, usuario: UsuarioModel)-> UsuarioModel:
         self.database.add(usuario)
@@ -25,7 +24,7 @@ class UsuarioRepository:
             
         return usuario
 
-    def listar_usuario(self) -> list:
+    def listar_usuario(self) -> list[UsuarioModel]:
         return list(self.database.scalars(select(UsuarioModel)).all())
 
     def deletar_usuario(self, usuario_id: int) -> UsuarioModel | None:
@@ -38,3 +37,8 @@ class UsuarioRepository:
         self.database.refresh(usuario)
 
         return usuario
+
+    def procurar_usuario_por_nome(self, nome_usuario:str)-> UsuarioModel | None:
+        user = self.database.query(UsuarioModel).filter(UsuarioModel.nome == nome_usuario).first()
+        
+        return user
