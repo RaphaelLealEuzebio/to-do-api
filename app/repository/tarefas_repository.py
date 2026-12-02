@@ -40,3 +40,7 @@ class TarefaRepository:
         self.database.refresh(tarefa)
 
         return tarefa
+
+    def buscar_tarefa_banco(self, nome:str)-> TarefaModel | None:
+        tarefa = self.database.query(TarefaModel).filter(TarefaModel.nome == nome ).first()
+        return tarefa
